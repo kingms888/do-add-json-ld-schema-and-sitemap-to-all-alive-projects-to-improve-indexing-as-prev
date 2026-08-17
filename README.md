@@ -1,0 +1,1 @@
+# do-add-json-ld-schema-and-sitemap-to-all-alive-projects-to-improve-indexing-as-prev
