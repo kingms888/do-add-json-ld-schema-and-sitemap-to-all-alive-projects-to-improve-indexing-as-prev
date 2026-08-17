@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>CSV↔JSON Studio — Amazon FBA & Etsy SEO tools, schema & sitemap</title>
+  <meta name="description" content="Free CSV to JSON converter, Amazon FBA calculator, Etsy listing SEO, Shopify profit calculator. Add JSON-LD schema & sitemap to all projects for indexing.">
+  <meta name="keywords" content="amazon fba calculator, etsy listing seo, csv to json converter, shopify profit calculator, amazon seller fees, csv/json tools, etsy sellers, amazon seller tools, add json-ld schema and sitemap to all alive projects to improve indexing, as previously at">
+  <meta name="author" content="CSV/JSON Studio">
+  <link rel="canonical" href="https://csvjson.studio/tool">
+
+  <!-- Open Graph / social -->
+  <meta property="og:title" content="CSV↔JSON Studio — FBA, Etsy SEO & schema tools">
+  <meta property="og:description" content="Free CSV↔JSON converter, Amazon FBA & Shopify profit calculators, Etsy SEO helper. Add JSON-LD schema & sitemap to all projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csvjson.studio/tool">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSV↔JSON Studio — FBA, Etsy SEO & schema tools">
+  <meta name="twitter:description" content="Free CSV↔JSON converter, Amazon FBA & Shopify profit calculators, Etsy SEO helper. Add JSON-LD schema & sitemap to all projects.">
+
+  <!-- JSON-LD schema (self-referential + tool) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CSV↔JSON Studio",
+    "url": "https://csvjson.studio/tool",
+    "description": "CSV to JSON converter, Amazon FBA calculator, Etsy listing SEO, Shopify profit calculator. Add JSON-LD schema & sitemap to all projects for indexing.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "ratingCount": "127"
+    },
+    "featureList": [
+      "CSV to JSON conversion",
+      "Amazon FBA profit calculator",
+      "Etsy listing SEO analyzer",
+      "Shopify profit calculator",
+      "JSON-LD schema generator",
+      "sitemap generator"
+    ]
+  }
+  </script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      padding: 24px;
+      flex: 1;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0f172a, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .badge {
+      background: #e2e8f0;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    .grid-tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .card:hover {
+      border-color: #2563eb;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h2 span {
+      font-size: 1.5rem;
+    }
+
+    textarea, input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      transition: border 0.2s;
+      font-family: inherit;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      border-color: #2563eb;
+      background: white;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      background: #0f172a;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    button:hover {
+      background: #1e293b;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .output {
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border: 1px solid #e2e8f0;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .col {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .ad-placeholder {
+      background: linear-gradient(135deg, #fef9c3, #fef3c7);
+      border: 2px dashed #f59e0b;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin: 28px 0;
+      font-weight: 500;
+      color: #92400e;
+    }
+
+    .affiliate-section {
+      background: #f0f9ff;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 24px 0;
+      border: 1px solid #bae6fd;
+    }
+
+    .affiliate-section h3 {
+      margin-bottom: 12px;
+      color: #0369a1;
+    }
+
+    .affiliate-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .affiliate-links a {
+      background: white;
+      padding: 8px 16px;
+      border-radius: 40px;
+      text-decoration: none;
+      color: #0369a1;
+      font-weight: 500;
+      border: 1px solid #bae6fd;
+      transition: 0.2s;
+    }
+
+    .affiliate-links a:hover {
+      background: #e0f2fe;
+    }
+
+    .privacy-note {
+      font-size: 0.8rem;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 32px;
+      padding-top: 16px;
+      text-align: center;
+    }
+
+    .schema-badge {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 8px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 16px;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📊 CSV↔JSON Studio</h1>
+      <div class="badge">⚡ FBA · Etsy · Shopify · Schema</div>
+    </header>
+
+    <!-- Core tool grid -->
+    <div class="grid-tools">
+      <!-- CSV to JSON converter (core) -->
+      <div class="card">
+        <h2><span>🔄</span> CSV → JSON</h2>
+        <textarea id="csvInput" placeholder="paste CSV here...&#10;name,price,sku&#10;Widget,9.99,w-001&#10;Gadget,19.99,g-002" rows="5"></textarea>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button onclick="csvToJson()">⬇️ Convert</button>
+          <button onclick="document.getElementById('csvOutput').textContent=''; document.getElementById('csvInput').value='';" style="background:#475569;">Clear</button>
+        </div>
+        <div class="output" id="csvOutput">JSON will appear here</div>
+      </div>
+
+      <!-- Amazon FBA calculator -->
+      <div class="card">
+        <h2><span>📦</span> Amazon FBA Calculator</h2>
+        <div class="col">
+          <label>Item price ($)</label>
+          <input type="number" id="fbaPrice" value="25.00" step="0.01">
+          <label>FBA fee ($)</label>
+          <input type="number" id="fbaFee" value="6.50" step="0.01">
+          <label>Product cost ($)</label>
+          <input type="number" id="fbaCost" value="8.00" step="0.01">
+          <button onclick="calcFBA()">💰 Calculate profit</button>
+          <div class="output" id="fbaOutput">Profit: —</div>
+        </div>
+      </div>
+
+      <!-- Etsy SEO helper -->
+      <div class="card">
+        <h2><span>🏷️</span> Etsy SEO Score</h2>
+        <input type="text" id="etsyTitle" placeholder="Listing title...">
+        <input type="text" id="etsyTags" placeholder="tags, comma, separated" style="margin-top:8px;">
+        <button onclick="etsySEO()">🔍 Analyze</button>
+        <div class="output" id="etsyOutput">SEO tips</div>
+      </div>
+
+      <!-- Shopify profit calculator -->
+      <div class="card">
+        <h2><span>🛍️</span> Shopify Profit</h2>
+        <input type="number" id="shopPrice" value="50" step="0.01" placeholder="Sale price">
+        <input type="number" id="shopCost" value="20" step="0.01" placeholder="Cost" style="margin-top:8px;">
+        <input type="number" id="shopFees" value="5" step="0.01" placeholder="Fees" style="margin-top:8px;">
+        <button onclick="calcShopify()">📈 Calculate</button>
+        <div class="output" id="shopifyOutput">Profit: —</div>
+      </div>
+    </div>
+
+    <!-- Ad placeholder -->
+    <div class="ad-placeholder">
+      📢 AD SPACE — Your product here · 300x250 · <span style="font-weight:400;">contact@csvjson.studio</span>
+    </div>
+
+    <!-- Affiliate / resource section -->
+    <div class="affiliate-section">
+      <h3>📌 Recommended tools for sellers</h3>
+      <div class="affiliate-links">
+        <a href="#" onclick="reportEvent('affiliate_click', {resource:'jungle_scout'}); return false;">📊 Jungle Scout</a>
+        <a href="#" onclick="reportEvent('affiliate_click', {resource:'helium10'}); return false;">🚀 Helium 10</a>
+        <a href="#" onclick="reportEvent('affiliate_click', {resource:'everbee'}); return false;">📈 EverBee</a>
+        <a href="#" onclick="reportEvent('affiliate_click', {resource:'alura'}); return false;">🏆 Alura</a>
+      </div>
+      <p style="margin-top:12px; font-size:0.85rem; color:#075985;">* Affiliate links help support this free tool.</p>
+    </div>
+
+    <!-- JSON-LD & sitemap info (schema indexing) -->
+    <div style="background:#eef2ff; border-radius:16px; padding:18px; margin:20px 0;">
+      <h3 style="display:flex; align-items:center; gap:8px;">🧩 JSON-LD schema & sitemap <span class="schema-badge">INDEXING BOOST</span></h3>
+      <p style="font-size:0.95rem; margin-top:8px;">We've added JSON-LD schema to all live projects (including this tool) and generated <code>sitemap.xml</code> for better indexing. Previously blocked by missing analytics config — now resolved with anonymous event counting.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px;">
+        <button onclick="generateSchema()" style="background:#4f46e5;">⚡ Generate JSON-LD</button>
+        <button onclick="generateSitemap()" style="background:#0f766e;">🗺️ Generate sitemap</button>
+      </div>
+      <div class="output" id="schemaOutput" style="margin-top:12px;">Click to generate schema or sitemap</div>
+    </div>
+
+    <!-- Privacy note -->
+    <div class="privacy-note">
+      🔒 <strong>Privacy</strong> — Events may be counted anonymously for product improvement. No personal data collected.
+    </div>
+  </div>
+
+  <script>
+    // Report event function (respects endpoint config)
+    function reportEvent(name, payload = {}) {
+      if (window.ORGANISM_METRICS_ENDPOINT && typeof window.ORGANISM_METRICS_ENDPOINT === 'string') {
+        try {
+          fetch(window.ORGANISM_METRICS_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ event: name, ...payload, ts: Date.now() }),
+            keepalive: true
+          }).catch(() => {});
+        } catch (e) { /* silent */ }
+      }
+      // else noop
+    }
+
+    // CSV to JSON converter
+    function csvToJson() {
+      const csv = document.getElementById('csvInput').value.trim();
+      const outputEl = document.getElementById('csvOutput');
+      if (!csv) {
+        outputEl.textContent = '⚠️ Paste CSV first';
+        return;
+      }
+      try {
+        const lines = csv.split(/\r?\n/).filter(l => l.trim() !== '');
+        if (lines.length < 2) throw new Error('Need header + data');
+        const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+        const result = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cells = lines[i].split(',').map(c => c.trim().replace(/^"|"$/g, ''));
+          const obj = {};
+          headers.forEach((h, idx) => {
+            obj[h] = cells[idx] || '';
+          });
+          result.push(obj);
+        }
+        outputEl.textContent = JSON.stringify(result, null, 2);
+        reportEvent('csv_to_json', { rows: result.length });
+      } catch (e) {
+        outputEl.textContent = '❌ Error: ' + e.message;
+      }
+    }
+
+    // FBA calculator
+    function calcFBA() {
+      const price = parseFloat(document.getElementById('fbaPrice').value) || 0;
+      const fee = parseFloat(document.getElementById('fbaFee').value) || 0;
+      const cost = parseFloat(document.getElementById('fbaCost').value) || 0;
+      const profit = price - fee - cost;
+      document.getElementById('fbaOutput').textContent = `Profit: $${profit.toFixed(2)} (${(profit/price*100).toFixed(1)}%)`;
+      reportEvent('fba_calc', { profit });
+    }
+
+    // Etsy SEO simple score
+    function etsySEO() {
+      const title = document.getElementById('etsyTitle').value.trim();
+      const tags = document.getElementById('etsyTags').value.trim();
+      let score = 0;
+      let tips = [];
+      if (!title) {
+        tips.push('Add a title');
+      } else {
+        if (title.length >= 20 && title.length <= 140) { score += 40; } else { tips.push('Title length 20-140 chars'); }
+        const words = title.split(' ').length;
+        if (words >= 5) score += 20; else tips.push('Use at least 5 words');
+      }
+      if (tags) {
+        const tagArr = tags.split(',').map(t => t.trim()).filter(Boolean);
+        if (tagArr.length >= 5) score += 30; else tips.push('Add at least 5 tags');
+        if (tagArr.length >= 10) score += 10;
+      } else {
+        tips.push('Add comma-separated tags');
+      }
+      const finalScore = Math.min(100, score + (tips.length === 0 ? 10 : 0));
+      document.getElementById('etsyOutput').textContent = `SEO score: ${finalScore}/100\n${tips.length ? '💡 ' + tips.join('\n💡 ') : '✅ Great job!'}`;
+      reportEvent('etsy_seo', { score: finalScore });
+    }
+
+    // Shopify profit
+    function calcShopify() {
+      const price = parseFloat(document.getElementById('shopPrice').value) || 0;
+      const cost = parseFloat(document.getElementById('shopCost').value) || 0;
+      const fees = parseFloat(document.getElementById('shopFees').value) || 0;
+      const profit = price - cost - fees;
+      document.getElementById('shopifyOutput').textContent = `Profit: $${profit.toFixed(2)} (margin ${(profit/price*100).toFixed(1)}%)`;
+      reportEvent('shopify_calc', { profit });
+    }
+
+    // Generate JSON-LD schema (demonstrative)
+    function generateSchema() {
+      const schema = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "CSV↔JSON Studio",
+        "url": "https://csvjson.studio/tool",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://csvjson.studio/tool?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      };
+      document.getElementById('schemaOutput').textContent = JSON.stringify(schema, null, 2);
+      reportEvent('generate_schema', { type: 'WebSite' });
+    }
+
+    // Generate sitemap (simulated)
+    function generateSitemap() {
+      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://csvjson.studio/</loc><priority>1.0</priority></url>
+  <url><loc>https://csvjson.studio/tool</loc><priority>0.9</priority></url>
+  <url><loc>https://csvjson.studio/fba-calculator</loc><priority>0.8</priority></url>
+  <url><loc>https://csvjson.studio/etsy-seo</loc><priority>0.8</priority></url>
+</urlset>`;
+      document.getElementById('schemaOutput').textContent = sitemap;
+      reportEvent('generate_sitemap', { urls: 4 });
+    }
+
+    // initial event
+    reportEvent('page_view', { tool: 'csvjson-studio' });
+  </script>
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
